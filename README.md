@@ -1,22 +1,27 @@
 # explain-this-thing
 
+[![skills.sh](https://skills.sh/b/yasasbanukaofficial/explain-this-thing)](https://skills.sh/yasasbanukaofficial/explain-this-thing)
+
 Portable agent skills that turn any repository or multi-repo workspace into a self-contained, animated HTML architecture portal (`index.html`) and a companion plain-English domain primer (`domain-concepts.html`).
 
 Built to eliminate generic AI-slop UIs by enforcing **Swiss Architectural Blueprint** typography (`Syne` + `IBM Plex Sans` + `JetBrains Mono`), semantic color roles, `<animateMotion>` traveling packet flows, View Transitions drawer inspection, and mandatory `.agents/` / `.claude/` / `.cursor/` context ingestion.
 
 ---
 
-## Installation (`npx skills`)
+## Global Installation (`npx skills`)
 
-Install all skills globally or into your workspace:
+Install globally for all your agents (`Antigravity`, `Claude Code`, `Cursor`, `Codex`, `Copilot`, `Windsurf`, `Gemini`):
 
 ```bash
-# Install all skills from GitHub
+# Recommended global install
+npx skills add yasasbanukaofficial/explain-this-thing -g
+
+# Or install into the current project only
 npx skills add yasasbanukaofficial/explain-this-thing
 
 # Or install a single skill
-npx skills add yasasbanukaofficial/explain-this-thing --skill explain-this-thing
-npx skills add yasasbanukaofficial/explain-this-thing --skill repo-domain-guide
+npx skills add yasasbanukaofficial/explain-this-thing --skill explain-this-thing -g
+npx skills add yasasbanukaofficial/explain-this-thing --skill repo-domain-guide -g
 ```
 
 ### Manual Installation
@@ -48,14 +53,12 @@ Copy or symlink `skills/explain-this-thing` and `skills/repo-domain-guide` into:
 
 ---
 
-## Verification
+## Security & Verification
 
-Every generated HTML portal is checked with the bundled zero-dependency verifier:
+Every generated HTML portal is checked with the bundled zero-dependency, parse-only verifier (no `eval` or `new Function`, no network calls, no secret/env access):
 
 ```bash
 node skills/explain-this-thing/scripts/verify-blueprint.mjs index.html
 ```
 
-## Contributing & License
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
+See [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and the [MIT License](LICENSE).

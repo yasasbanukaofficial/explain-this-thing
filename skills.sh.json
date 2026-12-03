@@ -1,0 +1,14 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Architecture & Visual Docs",
+      "description": "Generate interactive, animated HTML architecture portals and domain guides for any codebase.",
+      "skills": [
+        "explain-this-thing",
+        "repo-domain-guide"
+      ]
+    }
+  ]
+}
