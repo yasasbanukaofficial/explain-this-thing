@@ -12,9 +12,23 @@ Generate a self-contained, visual-first, animated `index.html` architecture port
 
 ## Subcommands
 
-- **`/explain-this-thing`** (default / `init`): Full discovery → design contract → generate `index.html` → verify.
+- **`/explain-this-thing`** (default / `init`): Companion check → discovery → design contract → generate `index.html` → verify.
 - **`/explain-this-thing update`**: Re-scan git branches, build files, and `.claude`/`.cursor`/`.agents` rules; update `index.html` facts without regressing the UI.
-- **`/explain-this-thing audit`**: Run `scripts/verify-blueprint.mjs` on `index.html` and fix any failing craft, link, or JS checks.
+- **`/explain-this-thing audit`**: Run `scripts/verify-blueprint.mjs` (and `impeccable detect` / `shot` if installed) on `index.html` and fix any failing craft, link, or JS checks.
+
+---
+
+## Phase 0: Companion Design Skills (`impeccable` + `no-ai-slop-ui`)
+
+To achieve the full craft, typography, color, animation, and visual verification bar:
+
+1. **Check** whether `impeccable` and `no-ai-slop-ui` are already installed (in your active skills list or `~/.agents/skills/`, `~/.claude/skills/`, `~/.gemini/config/skills/`, `.agents/skills/`).
+2. **If missing**, ask the user for confirmation to install them with the `skills` CLI before building the UI:
+   ```bash
+   npx --yes skills add pbakaus/impeccable --skill impeccable -g -y
+   npx --yes skills add 12valor/LLM-SKills --skill no-ai-slop-ui -g -y
+   ```
+3. **Apply both** throughout Phases 2–4: read `no-ai-slop-ui/SKILL.md` and `impeccable/SKILL.md` (`typeset`, `colorize`, `animate`, `delight`, `quieter`), and run `impeccable detect` + `impeccable shot` during verification when installed.
 
 ---
 

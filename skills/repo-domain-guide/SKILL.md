@@ -12,6 +12,18 @@ Create a companion `domain-concepts.html` page (and link it from `index.html`'s 
 
 ---
 
+## Phase 0: Companion Design Skills (`impeccable` + `no-ai-slop-ui`)
+
+1. **Check** if `impeccable` and `no-ai-slop-ui` are installed (`~/.agents/skills/`, `~/.claude/skills/`, `~/.gemini/config/skills/`, `.agents/skills/`).
+2. **If missing**, ask the user for confirmation and install them:
+   ```bash
+   npx --yes skills add pbakaus/impeccable --skill impeccable -g -y
+   npx --yes skills add 12valor/LLM-SKills --skill no-ai-slop-ui -g -y
+   ```
+3. **Apply both** when styling and verifying `domain-concepts.html` (`impeccable detect` + `impeccable shot` if available).
+
+---
+
 ## Phase 1: Read Project Context & Domain Surfaces
 
 1. Read `CLAUDE.md`, `AGENTS.md`, `.claude/rules/*.md`, `.cursor/rules/*.mdc`, `.agents/rules/*.md`, and `index.html` (if present) first.

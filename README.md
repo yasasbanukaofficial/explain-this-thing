@@ -14,6 +14,13 @@ Agent skills that read any repository and generate an interactive, animated `ind
 npx skills add yasasbanukaofficial/explain-this-thing -g
 ```
 
+For the full design quality bar (`impeccable` + `no-ai-slop-ui`), install the companion design skills too (or the agent will offer to install them automatically on first run):
+
+```bash
+npx skills add pbakaus/impeccable --skill impeccable -g
+npx skills add 12valor/LLM-SKills --skill no-ai-slop-ui -g
+```
+
 Works with Antigravity, Claude Code, Cursor, Codex, Copilot, Windsurf, and Gemini.
 
 ---
