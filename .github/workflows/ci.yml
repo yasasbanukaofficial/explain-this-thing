@@ -16,8 +16,13 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check verifier script syntax
-        run: node --check skills/explain-this-thing/scripts/verify-blueprint.mjs
+      - name: Validate skills.sh.json
+        run: node -e 'JSON.parse(require("fs").readFileSync("skills.sh.json", "utf8"))'
+
+      - name: Check verifier script syntax & safety
+        run: |
+          node --check skills/explain-this-thing/scripts/verify-blueprint.mjs
+          ! grep -rnE "eval\(|new Function" skills/
 
       - name: Verify blueprint shell template
         run: node skills/explain-this-thing/scripts/verify-blueprint.mjs skills/explain-this-thing/templates/blueprint-shell.html
