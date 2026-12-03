@@ -1,6 +1,9 @@
 ---
 name: repo-domain-guide
 description: Use when asked to create a separate domain-concepts.html page explaining a project's business domain from scratch in plain English and mapping each concept to the codebase with animated flow diagrams.
+metadata:
+  version: "1.0.0"
+  license: MIT
 ---
 
 # Repo Domain Guide

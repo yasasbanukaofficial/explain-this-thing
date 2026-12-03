@@ -1,6 +1,9 @@
 ---
 name: explain-this-thing
 description: Use when asked to explain or document a repository or multi-repo workspace as an interactive visual index.html architecture portal, update an existing blueprint, or audit its UI and flow diagrams.
+metadata:
+  version: "1.0.0"
+  license: MIT
 ---
 
 # Explain This Thing

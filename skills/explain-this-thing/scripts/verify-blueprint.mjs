@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const files = process.argv.slice(2);
 if (files.length === 0) {
@@ -57,44 +58,13 @@ for (const filePath of files) {
 
   if (scriptMatch) {
     const js = scriptMatch[1];
-    const els = {};
-    const mkEl = () => ({
-      innerHTML: "",
-      textContent: "",
-      value: "",
-      style: {},
-      dataset: {},
-      classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
-      addEventListener() {},
-      querySelector() { return mkEl(); },
-      querySelectorAll() { return []; },
-      appendChild() {},
-      focus() {},
-      getAttribute() { return ""; }
-    });
-    const doc = {
-      getElementById: id => (els[id] ||= mkEl()),
-      querySelectorAll: () => [],
-      addEventListener() {},
-      body: mkEl()
-    };
-    const IO = function () { return { observe() {} }; };
-    const ls = { getItem() { return null; }, setItem() {} };
-    const noopInterval = () => 1;
-    const noopClear = () => {};
-
     try {
-      const fn = new Function(
-        "document",
-        "IntersectionObserver",
-        "localStorage",
-        "setInterval",
-        "clearInterval",
-        js + "; return typeof REPOS !== 'undefined' ? REPOS : null;"
-      );
-      const repos = fn(doc, IO, ls, noopInterval, noopClear);
-      if (Array.isArray(repos)) {
-        const names = new Set(repos.map(r => r.name));
+      // Parse-only syntax check (no execution of untrusted HTML script)
+      new vm.Script(js);
+
+      const reposBlock = js.match(/const\s+REPOS\s*=\s*\[([\s\S]*?)\n\];/);
+      if (reposBlock) {
+        const names = new Set([...reposBlock[1].matchAll(/name\s*:\s*"([^"]+)"/g)].map(m => m[1]));
         const staticRefs = [...html.matchAll(/data-open-repo="([^"]+)"/g)]
           .map(m => m[1])
           .filter(ref => !ref.includes("${"));
@@ -105,7 +75,7 @@ for (const filePath of files) {
       }
       console.log(`[PASS] ${filePath}`);
     } catch (err) {
-      fail(filePath, `Script execution error: ${err.message}`);
+      fail(filePath, `Script syntax error: ${err.message}`);
     }
   }
 }
