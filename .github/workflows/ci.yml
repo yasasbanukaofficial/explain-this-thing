@@ -17,10 +17,10 @@ jobs:
           node-version: "22"
 
       - name: Check verifier script syntax
-        run: node --check skills/repo-blueprint/scripts/verify-blueprint.mjs
+        run: node --check skills/explain-this-thing/scripts/verify-blueprint.mjs
 
       - name: Verify blueprint shell template
-        run: node skills/repo-blueprint/scripts/verify-blueprint.mjs skills/repo-blueprint/templates/blueprint-shell.html
+        run: node skills/explain-this-thing/scripts/verify-blueprint.mjs skills/explain-this-thing/templates/blueprint-shell.html
 
       - name: Verify npx skills discovery
         run: npx --yes skills add . --list

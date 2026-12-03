@@ -1,17 +1,17 @@
 ---
-name: repo-blueprint
-description: Use when asked to document a repository or multi-repo workspace as an interactive visual index.html architecture portal, update an existing blueprint, or audit its UI and flow diagrams.
+name: explain-this-thing
+description: Use when asked to explain or document a repository or multi-repo workspace as an interactive visual index.html architecture portal, update an existing blueprint, or audit its UI and flow diagrams.
 ---
 
-# Repo Blueprint
+# Explain This Thing
 
 Generate a self-contained, visual-first, animated `index.html` architecture portal for any repository or multi-repo workspace. Zero external runtime dependencies, zero walls of prose, zero AI-slop UI.
 
 ## Subcommands
 
-- **`/repo-blueprint`** (default / `init`): Full discovery → design contract → generate `index.html` → verify.
-- **`/repo-blueprint update`**: Re-scan git branches, build files, and `.claude`/`.cursor`/`.agents` rules; update `index.html` facts without regressing the UI.
-- **`/repo-blueprint audit`**: Run `scripts/verify-blueprint.mjs` on `index.html` and fix any failing craft, link, or JS checks.
+- **`/explain-this-thing`** (default / `init`): Full discovery → design contract → generate `index.html` → verify.
+- **`/explain-this-thing update`**: Re-scan git branches, build files, and `.claude`/`.cursor`/`.agents` rules; update `index.html` facts without regressing the UI.
+- **`/explain-this-thing audit`**: Run `scripts/verify-blueprint.mjs` on `index.html` and fix any failing craft, link, or JS checks.
 
 ---
 

@@ -19,7 +19,7 @@ Create a companion `domain-concepts.html` page (and link it from `index.html`'s 
 
 ## Phase 2: Visual & Pedagogical Structure
 
-Follow the same **Swiss Architectural Blueprint** design system (`Syne` + `IBM Plex Sans` + `JetBrains Mono`, `#F4F5F7` / `#0D0F13`) as `repo-blueprint`, and apply [references/domain-patterns.md](references/domain-patterns.md):
+Follow the same **Swiss Architectural Blueprint** design system (`Syne` + `IBM Plex Sans` + `JetBrains Mono`, `#F4F5F7` / `#0D0F13`) as `explain-this-thing`, and apply [references/domain-patterns.md](references/domain-patterns.md):
 
 1. **Topbar Navigation Sync**: Include a `Architecture | Domain Concepts` switcher in both `domain-concepts.html` and `index.html` (responsive on `<= 640px` without button clipping).
 2. **Golden Rule Diagram**: Lead with a 1-glance SVG mental model explaining the domain's core separation (e.g., Digital App vs Core Ledger, Control Plane vs Data Plane).
@@ -39,7 +39,7 @@ Follow the same **Swiss Architectural Blueprint** design system (`Syne` + `IBM P
 Run the blueprint verifier on both `domain-concepts.html` and `index.html`:
 
 ```bash
-node <path-to-repo-blueprint>/scripts/verify-blueprint.mjs domain-concepts.html index.html
+node <path-to-explain-this-thing>/scripts/verify-blueprint.mjs domain-concepts.html index.html
 ```
 
 Confirm zero JS errors, zero `< 12px` labels, and clean mobile topbar layout.
